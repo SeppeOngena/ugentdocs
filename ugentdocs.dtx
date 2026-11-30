@@ -1066,6 +1066,18 @@
 }
 \fi
 
+% Deprecated in v1.2.0: no more partial override of numbers and letters with Panno
+\NewDocumentCommand \overridemathfont { m } {
+  \PackageWarning{ugentdocs}{\string\overridemathfont\space
+    is deprecated and has no effect}
+}
+\NewDocumentCommand \tryoverridemathfont { O{} m m } {
+  \PackageWarning{ugentdocs}{\string\tryoverridemathfont\space
+    is deprecated and has no effect}
+}
+\@onlypreamble \overridemathfont
+\@onlypreamble \tryoverridemathfont
+
 % Small caps for fontspec fonts
 \newcommand\fakesc[1]{\textschelper#1 \relax\relax}
 \def\textschelper#1 #2\relax{%
