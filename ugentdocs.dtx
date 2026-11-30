@@ -894,27 +894,9 @@
 \RequirePackage{iftex}
 \iftutex
 \ExplSyntaxOn
-\tl_new:N \g_@@_mathletter_font_tl
-\tl_new:N \g_@@_mathletter_opts_tl
 \tl_new:N \l_@@_try_name_tl
 \tl_new:N \l_@@_try_opts_tl
 \bool_new:N \l_@@_try_found_bool
-
-% Override letters and numbers from math font with font #1
-\cs_new_protected:Npn \@@_math_letters:nn #1#2 {
-  \tl_if_empty:nF {#1} {
-    \setmathfont {#1} [ #2
-    range = { up/{latin,Latin,num}, sfup/{latin,Latin,num} } ]
-    \setmathfont {#1} [ #2 FakeSlant = 0.15 ,
-    range = { it/{latin,Latin}, sfit/{latin,Latin} } ]
-    \setmathfont {#1} [ #2 FakeBold = 2.5 ,
-    range = { bfup/{latin,Latin,num}, bfsfup/{latin,Latin,num} } ]
-    \setmathfont {#1} [ #2 FakeBold = 2.5 , FakeSlant = 0.15 ,
-    range = { bfit/{latin,Latin}, bfsfit/{latin,Latin} } ]
-  }
-}
-\cs_generate_variant:Nn \@@_math_letters:nn { VV }
-
 
 % Probe directory #1 for file #2, as given or with a font extension
 \cs_new_protected:Npn \@@_try_file:nn #1#2 {
@@ -1006,26 +988,6 @@
     \@@_load:nVVn { \setmathfont } \l_@@_try_name_tl \l_@@_try_opts_tl {#3}
   } {#4}
 }
-
-% Override numbers/letters from math font with specified font
-\NewDocumentCommand \overridemathfont { m } {
-  \tl_gset:Nn \g_@@_mathletter_font_tl {#1}
-  \tl_gclear:N \g_@@_mathletter_opts_tl
-}
-% \tryoverridemathfont[<file>]{<name>}{<false code>}
-\NewDocumentCommand \tryoverridemathfont { O{} m m } {
-  \@@_try_font:nn {#1} {#2}
-  \bool_if:NTF \l_@@_try_found_bool {
-    \tl_gset_eq:NN \g_@@_mathletter_font_tl \l_@@_try_name_tl
-    \tl_gset_eq:NN \g_@@_mathletter_opts_tl \l_@@_try_opts_tl
-  } {#3}
-}
-\@onlypreamble \overridemathfont
-\@onlypreamble \tryoverridemathfont
-
-\AddToHook { begindocument / before } {
-  \@@_math_letters:VV \g_@@_mathletter_font_tl \g_@@_mathletter_opts_tl
-}
 \ExplSyntaxOff
 
 \newcommand{\@loadfonts}{
@@ -1062,22 +1024,17 @@
       }%
     }%
   }
-  \tryoverridemathfont[UGentPannoText-Normal]{UGent Panno Text}{%
-    \tryoverridemathfont[Arial]{Arial}{%
-      \tryoverridemathfont[Arimo-Regular]{Arimo}{}%
-    }%
-  }
+  \renewcommand{\familydefault}{\sfdefault}
+  \normalfont
 
   \RequirePackage
   [mathrm = sym,mathup = sym,mathbf = sym,mathit = sym, mathsf = sym]
   {unicode-math}
-  \trysetmathfont[NotoSansMath-Regular]{Noto Sans Math}[Scale = 0.9]{%
-    \trysetmathfont[DejaVuMathTeXGyre]{DejaVu Math TeX Gyre}{
+  \trysetmathfont[NotoSansMath-Regular]{Noto Sans Math}[Scale = MatchLowercase]{%
+    \trysetmathfont[DejaVuMathTeXGyre]{DejaVu Math TeX Gyre}[Scale = MatchLowercase]{
       \setmathfont{latinmodern-math.otf}
     }%
   }
-
-  \renewcommand{\familydefault}{\sfdefault}
 }
 \else
 \PackageWarning{ugentdocs}{%
@@ -1090,10 +1047,6 @@
 \NewDocumentCommand \trynewfontfamily { m O{} m O{} m } {#5}
 \NewDocumentCommand \trynewfontface { m O{} m O{} m } {#5}
 \NewDocumentCommand \trysetmathfont { O{} m O{} m } {#4}
-\NewDocumentCommand \overridemathfont { m } {}
-\NewDocumentCommand \tryoverridemathfont { O{} m m } {#3}
-\@onlypreamble \overridemathfont
-\@onlypreamble \tryoverridemathfont
 
 \newcommand{\@loadfonts}{
   \RequirePackage[T1]{fontenc}
