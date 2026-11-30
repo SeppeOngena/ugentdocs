@@ -1022,8 +1022,10 @@
   \RequirePackage
   [mathrm = sym,mathup = sym,mathbf = sym,mathit = sym, mathsf = sym]
   {unicode-math}
-  \trysetmathfont[NotoSansMath-Regular]{Noto Sans Math}[Scale = MatchLowercase]{%
-    \trysetmathfont[DejaVuMathTeXGyre]{DejaVu Math TeX Gyre}[Scale = MatchLowercase]{
+  \trysetmathfont[NotoSansMath-Regular]{Noto Sans Math}
+    [Scale = MatchLowercase, script-features = {}, sscript-features = {}]{%
+    \trysetmathfont[DejaVuMathTeXGyre]{DejaVu Math TeX Gyre}
+      [Scale = MatchLowercase, script-features = {}, sscript-features = {}]{
       \setmathfont{latinmodern-math.otf}
     }%
   }
