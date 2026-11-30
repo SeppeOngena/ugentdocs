@@ -846,7 +846,6 @@
 %   BoldItalicFont      = *,
 %   BoldItalicFeatures  = {FakeBold=2.5, FakeSlant=0.15},
 % ]{}
-% \tryoverridemathfont[UGentPannoText-Normal]{UGent Panno Text}{>}
 % \end{verbatim}
 %
 % \begin{verbatim}
@@ -858,7 +857,6 @@
 %   BoldItalicFont      = *,
 %   BoldItalicFeatures  = {FakeBold=2.5, FakeSlant=0.15},
 % ]{}
-% \tryoverridemathfont[Arial]{Arial}{}
 % \end{verbatim}
 %
 % To support automatically loading fonts from file or by name (whichever is found first),
@@ -881,12 +879,6 @@
 % with the Noto Sans Math font if available, and the DejaVu Math TeX Gyre
 % font otherwise. You can override these fonts by using:\\
 % |\trysetmathfont[<Font File>]{<Font Name>}[<Font Features>]{<False Code>}|.
-%
-% If you want to set the letters and numbers of the math font to a different font,
-% use the\\
-% |\tryoverridemathfont[<Font File>]{<Font Name>}[<Font Features>]{<False Code>}|\\
-% macro. This is executed by default when loading the fonts at class load.\\
-% Use |\tryoverridemathfont{}{}| to use the math font's own glyphs.
 %
 % \iffalse
 %<*clo>
@@ -9752,7 +9744,6 @@ top=2\gridunit, bottom=2\gridunit, left=2\gridunit, right=2\gridunit]{geometry}
 %%  BoldItalicFont      = *,
 %%  BoldItalicFeatures  = {FakeBold=2.5, FakeSlant=0.15},
 %%]{}
-%%\tryoverridemathfont[Arial]{Arial}{}
 
 %</crs1|bama1|phd2|rp1|ex1|art1>
 %
@@ -9770,7 +9761,6 @@ top=2\gridunit, bottom=2\gridunit, left=2\gridunit, right=2\gridunit]{geometry}
   BoldItalicFont      = *,
   BoldItalicFeatures  = {FakeBold=2.5, FakeSlant=0.15},
 ]{}
-\tryoverridemathfont[Arial]{Arial}{}
 
 %</bama2|phd1|rp2|le1|ex2>
 %
@@ -11305,7 +11295,6 @@ I'd like to thank\ldots
   BoldItalicFont     = *,
   BoldItalicFeatures = {FakeBold=2.5, FakeSlant=0.15},
 ]{}
-\tryoverridemathfont[Arial]{Arial}{}
 
 %% Sender information
 \sender{ir.~Seppe Ongena}{PhD Student}
@@ -11574,7 +11563,6 @@ You can turn off the logo in the bottom left corner using the
   \ind BoldItalicFont     = \{Arial\},\\
   \ind BoldItalicFeatures = \{FakeBold=2.5, FakeSlant=0.15\},\\
   ]
-  \cmd{overridemathfont\{Arial\}}
   \end{codesnippet}
 
 \end{frame}
