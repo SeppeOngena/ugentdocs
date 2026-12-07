@@ -280,10 +280,15 @@ Below, you can find a quick visual look at what the package provides.
 
 </details>
 
-Copyright
+Copyright and thanks
 --
 This work is derived from `uantwerpendocs` v4.12 by Walter Daems, with bama and report styling and GAI disclaimer code adapted from Joris Meys' LaTeX at UGent.
 See the [NOTICE.md](NOTICE.md) or the class files copyright notices for further information.
+Special thanks go to all previous volunteers providing packages or templates for UGent documents.
+Although not directly related to `ugentdocs` (see the [NOTICE.md](NOTICE.md)), these volunteers kept the LaTeX community at UGent alive through their support.
+In particular Dries Benoit for his previous work on the [`ugent-doc`](https://github.com/driesbenoit/ugent-doc), [`ugent-letter`](https://github.com/driesbenoit/ugent-letter), and [`ugent-beamer`](https://github.com/driesbenoit/ugent-beamer) classes -- which was the most complete set before `ugentdocs` --
+and Joris Meys for his work on the FBW master's dissertation templates (of which some code was merged).
+
 
 :copyright: 2026 Seppe Ongena  
 Portions :copyright: 2013-2026 Walter Daems (uantwerpendocs)  
